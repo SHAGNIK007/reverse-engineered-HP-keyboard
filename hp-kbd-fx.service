@@ -1,0 +1,12 @@
+[Unit]
+Description=HP Laptop 15-fd0xxx (8BB6 / IT5570) 201-level PWM keyboard backlight daemon
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/hp-kbd-fx/hp_kbd_fx.py daemon --user YOUR_USER --default-mode breathe
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

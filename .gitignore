@@ -1,0 +1,17 @@
+# Local firmware/EC dumps (never commit these!)
+acpi/
+bmof/
+ec/
+h2ram/
+*.dat
+*.dsl
+*.bmf
+*.bin
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Backups
+*.bak*

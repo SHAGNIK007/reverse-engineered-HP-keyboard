@@ -74,13 +74,15 @@ Running the daemon as a `systemd` service avoids granting passwordless `sudo` to
 ## Install (Boot Service + `kbdfx` Command + Hotkeys)
 
 ```bash
-sudo bash ~/kbd-re/install.sh
+git clone https://github.com/SHAGNIK007/reverse-engineered-HP-keyboard.git
+cd reverse-engineered-HP-keyboard
+sudo bash ./install.sh
 ```
 
 This:
 1. Installs `/opt/hp-kbd-fx/hp_kbd_fx.py` (`root:root`, `0755`).
-2. Installs and enables `hp-kbd-fx.service` (starts **breathe** automatically on every boot, with automatic wake-from-suspend recovery).
-3. Symlinks `~/kbd-re/kbdfx` → `~/.local/bin/kbdfx`.
+2. Installs and enables `hp-kbd-fx.service` (starts **breathe** automatically on every boot, with automatic wake-from-suspend recovery, configured for your invoking user).
+3. Symlinks `./kbdfx` → `~/.local/bin/kbdfx`.
 
 ### COSMIC Desktop Hotkeys
 Stored in `~/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom`:
@@ -131,15 +133,15 @@ kbdfx text "HELLO"        # for morse mode
 
 ### Standalone CLI (without daemon)
 ```bash
-sudo ~/kbd-re/hp_kbd_fx.py set 25
-sudo ~/kbd-re/hp_kbd_fx.py breathe --min 5 --max 85 --speed 1.2 --restore
+sudo ./hp_kbd_fx.py set 25
+sudo ./hp_kbd_fx.py breathe --min 5 --max 85 --speed 1.2 --restore
 ```
 
 ---
 
 ## Uninstall
 ```bash
-sudo bash ~/kbd-re/install.sh --uninstall
+sudo bash ./install.sh --uninstall
 ```
 
 ---
@@ -148,7 +150,7 @@ sudo bash ~/kbd-re/install.sh --uninstall
 - **Only two EC targets are ever written:** `BKBB` (`0xFE4008FF`) and `DCR3` (`0x1805`, clamped strictly to `0..200`).
 - **Secure Boot / Kernel Lockdown:** Requires `CONFIG_DEVMEM=y` without `CONFIG_IO_STRICT_DEVMEM` and kernel lockdown disabled (`[none]`).
 - **Other HP 15-fd / IT5570 units:** Always re-verify `BKBB` and `DCRx` offsets read-only before writing on a different motherboard ID or BIOS version — EC RAM layouts can shift between revisions!
-- **Files in `~/kbd-re/`:**
+- **Repository files:**
   - `hp_kbd_fx.py` — main PWM engine & daemon
   - `kbdfx` — unprivileged Unix socket CLI client
   - `hp-kbd-fx.service` — `systemd` unit
